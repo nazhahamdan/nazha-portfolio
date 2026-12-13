@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazha Hamdan – Portfolio</title>
+<meta name="description" content="Portfolio de Nazha Hamdan, élève ingénieure en génie logiciel à l’ENSIAS. Cloud, DevOps et MLOps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Great+Vibes&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#5A0B10;--blue:#7A1118;--mid:#A63A41;--card1:#EFE6CB;--card2:#FAF6E8;--bg1:#4A4A4A;--bg2:#2A2A2A;--text:#5A0B10}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);line-height:1.55;
+  background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.12),transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2))}
+.page{max-width:1100px;margin:0 auto;padding:2rem 1.25rem 3rem;display:grid;gap:1.5rem}
+.card{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card1),var(--card2));box-shadow:0 14px 30px rgba(40,4,8,.35);border-radius:4px;padding:2rem}
+.card::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:130px;background:linear-gradient(135deg,var(--mid),var(--blue));border-radius:60% 40% 0 0;opacity:.9;pointer-events:none}
+.card::before{content:"";position:absolute;left:-50px;bottom:-60px;width:150px;height:110px;background:linear-gradient(135deg,#A63A41,var(--mid));border-radius:0 60% 0 0;opacity:.7;pointer-events:none}
+.card>*{position:relative;z-index:1}
+h1,h2,h3{margin:0}
+h2{font-size:1.8rem;font-weight:700;letter-spacing:-.01em;margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+h2.line::after{content:"";height:2px;width:70px;background:var(--navy)}
+.spark{color:var(--navy);position:absolute!important;font-size:1.6rem;line-height:1}
+
+/* hero */
+.hero{padding:2rem 2rem 2.2rem;min-height:26rem;display:flex;flex-direction:column;justify-content:space-between}
+.hero::after{top:-70px;right:-60px;bottom:auto;left:auto;width:340px;height:190px;border-radius:0 0 0 100%;background:linear-gradient(135deg,var(--mid),var(--blue))}
+.hero::before{width:300px;height:170px;left:-70px;bottom:-70px;border-radius:0 80% 0 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;font-weight:500}
+.top .job{display:flex;align-items:center;gap:1rem;line-height:1.2}
+.top .job::after{content:"";width:60px;height:2px;background:var(--navy)}
+.top .year{color:#fff;font-size:.95rem}
+.title{position:relative;text-align:center;margin:1rem 0}
+.title .big{font-size:clamp(4rem,17vw,12rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--navy);text-shadow:0 8px 18px rgba(40,4,8,.25)}
+.title .script{position:absolute;left:0;right:0;top:50%;transform:translateY(-35%) rotate(-5deg);font-family:"Great Vibes","Brush Script MT",cursive;font-size:clamp(2.6rem,11vw,7.5rem);color:#D9575F;text-shadow:0 0 5px #F7F1DF,0 3px 10px rgba(40,4,8,.35);white-space:nowrap}
+.contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem 1.5rem;font-size:.9rem}
+.contacts a{display:flex;align-items:center;gap:.5rem;color:var(--text);text-decoration:none;font-weight:500}
+.ico{width:2rem;height:2rem;border-radius:50%;background:var(--navy);color:#fff;display:inline-grid;place-items:center;font-size:.72rem;font-weight:700;flex:none}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.card{padding:1.5rem}}
+.about{display:grid;grid-template-columns:1fr 11rem;gap:1.25rem;align-items:center}
+@media (max-width:480px){.about{grid-template-columns:1fr}}
+.about p{margin:0 0 .75rem;font-size:.92rem}
+.hand{font-family:"Caveat",cursive;font-size:1.4rem;color:var(--blue)}
+.photo{aspect-ratio:3/4;border-radius:999px 999px 10px 10px;overflow:hidden;border:4px solid #fff;background:linear-gradient(160deg,#8C2A31,#5A0B10);position:relative;display:grid;place-items:center;color:#fff;font-size:.8rem;text-align:center}
+.photo img,.thumb img,.collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* skills */
+.skills{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+@media (max-width:480px){.skills{grid-template-columns:1fr}}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 1.25rem}
+.icons div{text-align:center;font-size:.75rem;font-weight:500;line-height:1.2}
+.logo{width:3.2rem;height:3.2rem;border-radius:50%;margin:0 auto .35rem;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.95rem;box-shadow:0 4px 10px rgba(40,4,8,.25)}
+.motto{border-left:2px solid var(--blue);padding-left:1.25rem;font-size:1.5rem;font-weight:700;line-height:1.25}
+
+/* projects */
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.thumb{margin:0;text-align:center;font-size:.78rem;font-weight:600}
+.thumb .box{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;padding:.5rem;margin-bottom:.5rem;box-shadow:0 6px 14px rgba(40,4,8,.3)}
+.t1 .box{background:linear-gradient(160deg,#5A0B10,#8C2A31)}
+.t2 .box{background:linear-gradient(160deg,#B5484E,#D98A8E);color:#fff}
+.t3 .box{background:linear-gradient(160deg,#3D3D3D,#6B6B6B)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:1fr 12rem;gap:1.25rem;align-items:center}
+@media (max-width:480px){.exp{grid-template-columns:1fr}}
+.tl{border-left:2px solid var(--blue);margin-left:.4rem;padding-left:1.25rem;display:grid;gap:1.1rem}
+.tl>div{position:relative}
+.tl>div::before{content:"";position:absolute;left:calc(-1.25rem - 7px);top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.tl h3{font-size:.98rem;font-weight:700}
+.tl .meta{font-size:.8rem;font-weight:500}
+.tl p{margin:.15rem 0 0;font-size:.8rem;line-height:1.4}
+.collage{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#3A3A3A,#7A1118);transform:rotate(3deg);box-shadow:0 8px 18px rgba(40,4,8,.4);display:grid;place-items:center;color:#fff;font-size:.8rem;text-align:center;padding:.5rem}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+@media (max-width:480px){.services{grid-template-columns:repeat(2,1fr)}}
+.services div{background:#E3D5AD;border-radius:12px;padding:1rem .5rem;text-align:center;font-size:.8rem;font-weight:500;line-height:1.25}
+.services b{display:block;font-size:1.5rem;color:var(--navy);margin-bottom:.35rem}
+
+/* contact */
+.cta{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+@media (max-width:480px){.cta{grid-template-columns:1fr}}
+.cta h2{font-size:2rem;line-height:1.1;display:block}
+.cta h2 span{color:var(--blue)}
+.cta .links{border-left:2px solid var(--blue);padding-left:1.25rem;display:grid;gap:.6rem;font-size:.85rem}
+.cta .links a{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.thanks{font-size:.72rem;font-weight:700;letter-spacing:.12em;margin-top:1.5rem}
+.wide{grid-column:1/-1}
+@media (max-width:760px){.wide{grid-column:auto}}
+a.thumb{display:block;color:inherit;text-decoration:none}
+a.thumb:hover .box{transform:translateY(-3px)}
+.thumb .box{transition:transform .2s}
+.fiche{background:rgba(255,255,255,.6);border:1px solid #fff;border-left:6px solid var(--blue);border-radius:6px;padding:1.25rem 1.4rem;margin-top:1.25rem;scroll-margin-top:1rem}
+.fiche h3{font-size:1.25rem}
+.fiche .sub{font-size:.85rem;font-weight:500;margin:.15rem 0 .9rem}
+.fiche h4{margin:1rem 0 .35rem;font-size:.95rem}
+.fiche p,.fiche li{font-size:.88rem;margin:0 0 .4rem}
+.fiche ul{padding-left:1.1rem;margin:0}
+.problem{background:var(--navy);color:#fff;border-radius:6px;padding:.9rem 1.1rem;font-size:.92rem;line-height:1.5}
+.problem b{display:block;font-size:.8rem;font-weight:600;opacity:.8;margin-bottom:.2rem}
+.stack{display:grid;gap:.5rem}
+.stack div{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.stack b{min-width:9rem;font-size:.82rem}
+.chip{background:#fff;border:1px solid #E3D5AD;border-radius:999px;padding:.1rem .7rem;font-size:.78rem;font-weight:500}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="page">
+
+<!-- ===== HERO ===== -->
+<header class="card hero">
+  <div class="top">
+    <div class="job">Ingénieure logiciel<br>Cloud &amp; DevOps</div>
+    <div class="year">Portfolio 2026 &rarr;</div>
+  </div>
+  <span class="spark" style="left:2rem;top:42%;">&#10022;</span>
+  <span class="spark" style="left:52%;top:12%;">&#10022;</span>
+  <div class="title" aria-label="Portfolio de Nazha Hamdan">
+    <div class="big" aria-hidden="true">portfolio</div>
+    <div class="script">Nazha Hamdan</div>
+  </div>
+  <div class="contacts">
+    <!-- TODO : remplace # par tes vrais liens -->
+    <a href="https://www.linkedin.com/in/nazha-hamdan-recherche-stage/"><span class="ico">in</span>Nazha Hamdan</a>
+    <a href="mailto:hamdannazha64@gmail.com"><span class="ico">@</span>hamdannazha64@gmail.com</a>
+    <a href="https://github.com/nazhahamdan"><span class="ico">GH</span>GitHub</a>
+    <a href="tel:+212770036428"><span class="ico">&#9742;</span>+212 770036428</a>
+  </div>
+</header>
+
+<div class="grid">
+
+<!-- ===== À PROPOS ===== -->
+<section class="card" id="apropos">
+  <h2>À propos</h2>
+  <div class="about">
+    <div>
+      <p>Bonjour, je suis Nazha, élève ingénieure en 3e année de génie logiciel à l’ENSIAS. Je construis des applications back-end et je m’intéresse à la façon de les déployer, de les automatiser et de les sécuriser dans le cloud.</p>
+      <p>Je cherche un stage de fin d’études en cloud et DevOps.</p>
+      <div class="hand">Créons quelque chose d’utile !</div>
+    </div>
+    <!-- Ta photo : images/photo.jpg -->
+    <div class="photo"><span>Ta photo ici<br>images/photo.jpg</span><img src="images/photo.jpg" alt="Portrait de Nazha Hamdan" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- ===== COMPÉTENCES ===== -->
+<section class="card" id="competences">
+  <h2>Mes compétences</h2>
+  <div class="skills">
+    <div class="icons">
+      <div><span class="logo" style="background:#0078D4">Az</span>Azure</div>
+      <div><span class="logo" style="background:#232F3E;color:#FF9900">aws</span>AWS</div>
+      <div><span class="logo" style="background:#2496ED">Dk</span>Docker</div>
+      <div><span class="logo" style="background:#326CE5">K8</span>Kubernetes</div>
+      <div><span class="logo" style="background:#2088FF">CI</span>GitHub Actions</div>
+      <div><span class="logo" style="background:#3776AB">Py</span>Python</div>
+    </div>
+    <div class="motto">Déployer<br>Automatiser<br>Sécuriser</div>
+  </div>
+</section>
+
+<!-- ===== PROJETS ===== -->
+<section class="card wide" id="projets">
+  <h2>Mes projets</h2>
+  <div class="thumbs">
+    <!-- Images : images/projet1.jpg, projet2.jpg, projet3.jpg -->
+    <a class="thumb t1" href="#p1"><div class="box">Spam Detection<img src="images/projet1.jpg" alt="Projet Spam Detection" onerror="this.remove()"></div>MLOps sur Azure</a>
+    <a class="thumb t2" href="#p2"><div class="box">TreasurySight<img src="images/projet2.jpg" alt="Projet TreasurySight" onerror="this.remove()"></div>3e place, Africa Fintech Hackathon</a>
+    <a class="thumb t3" href="#p3"><div class="box">Zero Trust<img src="images/projet3.jpg" alt="Projet Zero Trust" onerror="this.remove()"></div>DevSecOps</a>
+  </div>
+  <article class="fiche" id="p1">
+    <h3>Spam Detection : pipeline MLOps sur Azure</h3>
+    <p class="sub">ENSIAS | Industrialisation et déploiement cloud d’un modèle de machine learning</p>
+    <div class="problem"><b>Problématique</b>Comment faire passer un modèle de détection de spam d’un simple notebook à un service déployé en continu, où chaque version du modèle et des données reste traçable, et où rien n’arrive en production sans avoir passé des contrôles qualité ?</div>
+    <h4>Ma démarche</h4>
+    <ul><li>Entraîner le modèle en Python et suivre chaque expérience (paramètres, métriques) avec MLflow.</li><li>Versionner les données avec DVC, stockées sur Azure Blob Storage, pour retrouver les données exactes de chaque modèle.</li><li>Mettre en place des Quality Gates : un modèle n’est déployé que s’il réussit les contrôles définis.</li><li>Conteneuriser l’application avec Docker, publier l’image dans Azure Container Registry (ACR) puis la déployer sur Azure Container Apps.</li><li>Automatiser toute la chaîne avec GitHub Actions, en utilisant une Managed Identity pour s’authentifier sans stocker d’identifiants.</li></ul>
+    <h4>Technologies utilisées</h4>
+    <div class="stack"><div><b>Machine learning</b><span class="chip">Python</span><span class="chip">MLflow</span></div><div><b>Données</b><span class="chip">DVC</span><span class="chip">Azure Blob Storage</span></div><div><b>Conteneurs</b><span class="chip">Docker</span><span class="chip">ACR</span></div><div><b>Déploiement</b><span class="chip">Azure Container Apps</span></div><div><b>CI/CD</b><span class="chip">GitHub Actions</span></div><div><b>Sécurité</b><span class="chip">Managed Identity</span></div></div>
+    <h4>Résultat</h4>
+    <p>Une chaîne complète et automatisée, de l’entraînement du modèle jusqu’à son déploiement sur Azure.</p>
+    <h4>Ce que j’ai appris</h4>
+    <p>Automatiser la chaîne réduit les erreurs manuelles, et les Quality Gates définissent clairement à quel moment un modèle a le droit d’être déployé.</p>
+  </article>
+  <article class="fiche" id="p2">
+    <h3>TreasurySight : gestion et prévision de trésorerie</h3>
+    <p class="sub">Moroccan Fintech Summit, UIR | 3e place à l’Africa Fintech Hackathon</p>
+    <div class="problem"><b>Problématique</b>Comment aider une PME à anticiper ses flux de trésorerie, alors que ses décisions reposent sur un historique de données difficile à exploiter sans outil adapté ?</div>
+    <h4>Ma démarche</h4>
+    <ul><li>Concevoir une application web de gestion de la trésorerie destinée aux PME.</li><li>Développer et intégrer un modèle de Deep Learning (LSTM) en Python qui prévoit les flux de trésorerie à partir des données historiques.</li><li>Exposer le modèle avec FastAPI pour l’intégrer au reste de l’application.</li><li>Construire l’interface avec Angular et le back-end avec Spring Boot, avec les données stockées dans MySQL.</li><li>Conteneuriser l’ensemble avec Docker et l’orchestrer avec Kubernetes.</li></ul>
+    <h4>Technologies utilisées</h4>
+    <div class="stack"><div><b>Front-end</b><span class="chip">Angular</span></div><div><b>Back-end</b><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring Data JPA</span></div><div><b>Base de données</b><span class="chip">MySQL</span></div><div><b>Intelligence artificielle</b><span class="chip">Python</span><span class="chip">LSTM</span><span class="chip">FastAPI</span></div><div><b>Déploiement</b><span class="chip">Docker</span><span class="chip">Kubernetes</span></div></div>
+    <h4>Résultat</h4>
+    <p>Une application fonctionnelle de prévision de trésorerie, récompensée par la 3e place du hackathon.</p>
+    <h4>Ce que j’ai appris</h4>
+    <p>Livrer vite en équipe oblige à découper le travail et à relier des briques très différentes : IA, API, interface et conteneurs.</p>
+  </article>
+  <article class="fiche" id="p3">
+    <h3>Plateforme de microservices Zero Trust (DevSecOps)</h3>
+    <p class="sub">ENSIAS | Sécurité des architectures distribuées</p>
+    <div class="problem"><b>Problématique</b>Dans une architecture de microservices événementielle, comment garantir qu’aucun utilisateur, service ou message n’est cru sur parole, et comment le prouver en attaquant son propre système ?</div>
+    <h4>Ma démarche</h4>
+    <ul><li>Développer une architecture événementielle (Order, Inventory, Notification) avec Spring Boot, Kafka et le pattern Saga.</li><li>Centraliser l’authentification avec Keycloak.</li><li>Sécuriser Kafka avec l’authentification SASL/SCRAM, le chiffrement TLS et le contrôle d’accès par ACL.</li><li>Simuler des attaques : accès non autorisé, falsification d’événements, IDOR et interception réseau.</li><li>Corriger chaque vulnérabilité et sécuriser l’infrastructure Docker.</li></ul>
+    <h4>Technologies utilisées</h4>
+    <div class="stack"><div><b>Services</b><span class="chip">Java</span><span class="chip">Spring Boot</span></div><div><b>Messagerie</b><span class="chip">Apache Kafka</span><span class="chip">Pattern Saga</span></div><div><b>Identité</b><span class="chip">Keycloak</span></div><div><b>Sécurité</b><span class="chip">TLS</span><span class="chip">SASL/SCRAM</span><span class="chip">ACL</span></div><div><b>Données</b><span class="chip">PostgreSQL</span></div><div><b>Analyse et outils</b><span class="chip">Wireshark</span><span class="chip">PowerShell</span><span class="chip">Git</span></div><div><b>Infrastructure</b><span class="chip">Docker</span></div></div>
+    <h4>Résultat</h4>
+    <p>Une plateforme où chaque faille simulée a été testée, puis corrigée.</p>
+    <h4>Ce que j’ai appris</h4>
+    <p>La sécurité se conçoit dès l’architecture, et attaquer son propre système révèle ce qu’aucune revue de code ne montre.</p>
+  </article>
+</section>
+
+<!-- ===== EXPÉRIENCE ===== -->
+<section class="card" id="experiences">
+  <h2 class="line">Expérience</h2>
+  <div class="exp">
+    <div class="tl">
+      <div>
+        <h3>Stagiaire développeuse, Consult IT</h3>
+        <div class="meta">Rabat | Juillet – août 2026</div>
+        <p>API et intégrations pour le CRM/ERP interne : recrutement, synchronisation avec Abby, factures électroniques.</p>
+      </div>
+      <div>
+        <h3>Stagiaire développeuse, Alexys Solutions</h3>
+        <div class="meta">Rabat | Juillet – août 2025</div>
+        <p>Application de gestion des factures et du cycle de vie des documents (Java, Spring Boot, Angular).</p>
+      </div>
+    </div>
+    <!-- Image : images/experience.jpg -->
+    <div class="collage"><span>images/experience.jpg</span><img src="images/experience.jpg" alt="Aperçu de mes réalisations" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="card" id="services">
+  <h2 class="line">Domaines</h2>
+  <div class="services">
+    <div><b>&#9729;</b>Cloud &amp; DevOps</div>
+    <div><b>&#9881;</b>MLOps</div>
+    <div><b>&lt;/&gt;</b>Back-end &amp; API</div>
+    <div><b>&#9961;</b>Sécurité DevSecOps</div>
+  </div>
+</section>
+
+</div>
+
+<!-- ===== CONTACT ===== -->
+<section class="card" id="contact">
+  <div class="cta">
+    <div>
+      <h2>Travaillons<br><span>ensemble !</span></h2>
+      <div class="thanks">MERCI DE VOTRE VISITE</div>
+    </div>
+    <div class="links">
+      <a href="mailto:hamdannazha64@gmail.com"><span class="ico">@</span>hamdannazha64@gmail.com</a>
+      <a href="https://github.com/nazhahamdan"><span class="ico">GH</span>github.com</a>
+      <a href="https://www.linkedin.com/in/nazha-hamdan-recherche-stage/"><span class="ico">in</span>linkedin.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
